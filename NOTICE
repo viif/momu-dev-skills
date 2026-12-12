@@ -1,0 +1,33 @@
+# NOTICE
+
+本仓 12 个项目级 skill：10 个改写自下列 MIT 项目，2 个为本仓原创。许可证正文与版权行见 `LICENSE`。
+
+## obra/superpowers
+
+来源：[obra/superpowers](https://github.com/obra/superpowers)，v7.0.2（22f0b46）。
+
+- `sp-brainstorming`：删去可视化伴随、设计文档与设计后评审阶段，输出 ADR 草稿后停止
+- `sp-writing-plans`：保存到 `openspec/changes/<change>/tasks.md`，执行交给 `/openspec-apply-change`
+- `sp-tdd`：改目录名，关闭模型自动触发
+- `sp-debugging`：跨引用改为 `sp-tdd`、`sp-verify`
+- `sp-verify`：改目录名，关闭模型自动触发
+- `sp-review`：改目录名，关闭模型自动触发
+
+## cursor/plugins › pstack
+
+来源：[cursor/plugins › pstack](https://github.com/cursor/plugins/tree/main/pstack)，0.15.51（插件版本）。
+
+- `pstack-architect`：改名，删除适配器链接与 arena 提示
+- `pstack-how`：删除适配器链接，子代理调用改为通用描述
+- `pstack-why`：只改名
+
+## unclebob/ub-mode
+
+来源：[unclebob/ub-mode](https://github.com/unclebob/ub-mode)，master（3da62bf）。
+
+- `ub-mode`：关闭模型自动触发，末尾指向 `/quality-gates`
+
+## 本仓原创
+
+- `adversarial-review`
+- `quality-gates`
