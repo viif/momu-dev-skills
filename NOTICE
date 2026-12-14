@@ -1,6 +1,6 @@
 # NOTICE
 
-本仓 12 个项目级 skill：10 个改写自下列 MIT 项目，2 个为本仓原创。许可证正文与版权行见 `LICENSE`。
+本仓 15 个项目级 skill：13 个改写自下列 MIT 项目，2 个为本仓原创。许可证正文与版权行见 `LICENSE`。
 
 ## obra/superpowers
 
@@ -20,12 +20,15 @@
 - `pstack-architect`：改名，删除适配器链接与 arena 提示
 - `pstack-how`：删除适配器链接，子代理调用改为通用描述
 - `pstack-why`：只改名
+- `pstack-no-comments`：中文重写，删除适配器链接与模型档位；子代理提示词内联到 `references/comment-sicko.md`，保留清单照原样
+- `pstack-create-verification-doc`：中文重写，改名去掉 `-skill`；输出由 `.cursor/skills/verify-<app>/` 改为 `docs/verification/verify-<app>/`；feature map 示例改写自 pstack 的 Notes 示例
+- `pstack-maintain-verification-doc`：中文重写，改名去掉 `-skill`；目标改为 `docs/verification/verify-*/`，交付由 PR 改为一次提交，子代理调用改为通用描述
 
 ## unclebob/ub-mode
 
 来源：[unclebob/ub-mode](https://github.com/unclebob/ub-mode)，master（3da62bf）。
 
-- `ub-mode`：关闭模型自动触发，末尾指向 `/quality-gates`
+- `ub-mode`：关闭模型自动触发，把 Crapper / Dryer / Mutator 三节收进一个「质量门」父节，指向 `/quality-gates`
 
 ## 本仓原创
 
