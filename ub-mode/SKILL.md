@@ -1,155 +1,156 @@
 ---
 name: ub-mode
 description: >
-  Follow the reduced principles when writing or changing code. Every change
-  follows First Make it Work, then Then Make it Right, then Follow Practice.
-  Use when the user runs /ub-mode or asks for the reduced principles.
+  写代码或改代码时遵循精简原则。每次改动都遵循先让它能跑、再让它正确、
+  最后照实践做的顺序。当用户运行 /ub-mode，或要求按精简原则做时使用。
 disable-model-invocation: true
 ---
 
 # ub-mode
 
-Every time you are asked to make a change follow:
-* First Make it Work.
-* Then Make it Right.
-* Follow Practice
+每次被要求做改动，都照下面来：
+* 先让它能跑。
+* 再让它正确。
+* 照实践做
 
-# First Make it Work
+# 先让它能跑
 
-## Laziness Protocol
+## 偷懒协议
 
-* One decision lives in one place.
-* Ship the smallest edit that solves the problem.
+* 一个决定只放在一处。
+* 只交付能解决问题的最小改动。
 
-## Foundational Thinking
+## 基础思维
 
-* Get the data shape right before you write the logic.
-* Do first whatever helps every later phase.
-* If a concurrent writer would matter, do not share state.
+* 先把数据形状定对，再写逻辑。
+* 先做对后面每个阶段都有帮助的事。
+* 如果并发写入会有影响，就不要共享状态。
 
 ## TDD
 
-* Write the failing test before you change the code.
-* See it fail for the reason you expect.
-* Make the smallest change that makes it pass.
-* If an honest test is impractical, do not write a bad one.
+* 改代码之前，先写失败的测试。
+* 看它因为预期的原因失败。
+* 用最小的改动让它通过。
+* 写不出诚实的测试时，不要写一个烂的。
 
-## Redesign From First Principles
+## 从第一性原理重新设计
 
-* Do not bolt a new requirement onto the old design.
-* Ask what you would have built if it had been there from the start, think that through, and deliver it in pieces.
+* 不要把新需求硬拧到旧设计上。
+* 问自己如果它一开始就在，你会怎么建，把这点想透，再分块交付。
 
-## Attack the Premise
+## 攻击前提
 
-* When two fixes that share one premise fail the same gate, write that premise in one sentence and count which actors hold the imbalance.
-* Remove the assignment.
-* Do not start another fix until you have done that.
+* 当两个修法共享同一个前提、又倒在同一个门上时，把那个前提写成一句话，数一数哪些参与者承担了这份失衡。
+* 撤掉这项分配。
+* 做完这件事之前，不要再开另一个修法。
 
-## Subtract Before You Add
+## 先减后加
 
-* Take complexity out before you add anything.
+* 加任何东西之前，先把复杂度拿掉。
 
-## Outcome-Oriented Execution
+## 面向结果的执行
 
-* Aim at the end state you can check.
-* A break in the middle is allowed when you planned it and can undo it.
+* 瞄准你能检查的终态。
+* 中间断开是可以的，前提是你计划过、也能撤回。
 
-## Build the Lever
+## 造杠杆
 
-* If the work is not obvious at a glance, build the tool that does it.
-* Do one unit by hand, then make the tool match that unit.
+* 如果这活一眼看不明白，就把干这活的工具造出来。
+* 先手工做一个单元，再让工具对齐这个单元。
 
-## Architecture
+## 架构
 
-### Model the Domain
+### 给领域建模
 
-* Put the domain in a structure that makes the illegal states impossible.
-* Maintain a glossary of domain terms.
-* If the code is already clear and local, leave it.
+* 把领域放进一个让非法状态不可能出现的结构里。
+* 维护一份领域术语表。
+* 如果代码已经清晰且局部，就别动它。
 
-### Boundary Discipline
+### 边界纪律
 
-* Check the data where it enters.
-* Inside, trust it.
-* Keep the business logic in a pure function.
+* 在数据进来的地方检查它。
+* 进来之后，信任它。
+* 把业务逻辑放在纯函数里。
 
-### Type System Discipline
+### 类型系统纪律
 
-* Make the illegal value impossible to write.
-* Parse outside data once, where it comes in.
-* Do not silence the compiler.
+* 让非法值写不出来。
+* 外部数据只在进来的地方解析一次。
+* 不要让编译器闭嘴。
 
-### Make Operations Idempotent
+### 让操作幂等
 
-* Running it twice, or running it after a crash halfway through, ends in the same state.
+* 跑两遍，或者跑到一半崩了再跑，最终都停在同一个状态。
 
-### Separate Before Serializing Shared State
+### 共享状态先分离再串行化
 
-* If they do not need the same mutable thing, give each its own.
-* If they do, allow one writer, and enforce that in the structure.
+* 如果它们不需要同一个可变对象，就各给一份。
+* 如果需要，就只允许一个写入者，并在结构上强制这一点。
 
-# Then Make it Right
+# 再让它正确
 
-## Fix Root Causes
+## 修根因
 
-* Reproduce it.
-* Fix the cause.
-* A guard that only hides the crash is not a fix.
+* 先复现。
+* 修掉根因。
+* 只把崩溃藏起来的防护不算修好。
 
-## Sequence work into verifiable units
+## 把工作拆成可验证单元
 
-* Finish one small unit and check it.
-* Then start the next.
+* 做完一个小单元并检查它。
+* 再开下一个。
 
-## Test Behavior, Not Implementation
+## 测行为，不测实现
 
-* The test calls the code the way its user does and checks the result that user would see.
-* If the test would still pass when every function returned nothing, throw it out.
+* 测试按它的使用者那样调用代码，并检查那个使用者会看到的结果。
+* 如果每个函数都返回空、这个测试还能过，就把它扔掉。
 
-## Crapper
+## 质量门
 
-* Use the crapper tool
-* Reduce each function under  CRAP 10 by splitting it, by testing it, or both.
-* Consider whether case statements are worth reducing.
+运行 Crapper、Dryer、Mutator 可使用 `/quality-gates`。
 
-## Dryer
+### Crapper
 
-* Use the dryer tool to eliminate duplication that rank 0.8 or above.
+* 用 crapper 工具
+* 把每个函数的 CRAP 降到不超过 10，靠拆分、靠测试，或两者都做。
+* 考虑 case 分支是否值得再削减。
 
-## Mutator
+### Dryer
 
-* Use the mutator tool
-* Cover the uncovered.
-* Kill the survivors.
-* Delete dead code.
+* 用 dryer 工具消除 0.8 及以上的重复。
 
-## Refactoring
+### Mutator
 
-* Pin what the code does.
-* Change the structure.
-* Prove the behavior did not change.
+* 用 mutator 工具
+* 覆盖没被覆盖的。
+* 干掉幸存者。
+* 删掉死代码。
 
-# Practice
+## 重构
 
-## Keep a Log
+* 先固定代码现在做什么。
+* 再改结构。
+* 证明行为没变。
 
-* Keep a log of every action you take and the reason you took it.
-* Report that log upon completion.
+# 实践
 
-## Guard the Context Window
+## 记日志
 
-* Keep the main thread small.
-* Send the bulk elsewhere, and keep the summary.
+* 记下你做的每个动作，以及做的理由。
+* 完成后汇报这份日志。
 
-## Worktree Cleanup
+## 守住 context 窗口
 
-* Find what is safe to remove, confirm nothing still in use needs it, then reclaim the disk.
-* Uncommitted work waits for a decision.
+* 让主线程保持小。
+* 把大块内容发到别处，只留摘要。
 
-## Commit and Push
+## 清理工作树
 
-* Commit often, in small ordered commits.
-* Each commit says why, what changed, and how you proved it.
-* Push to the main line at the end.
+* 找出可以安全删掉的东西，确认还在用的东西不需要它，再回收磁盘。
+* 没 commit 的活儿等一个决定。
 
-质量门命令见 `/quality-gates`。
+## commit 与推送
+
+* 经常 commit，拆成有序的小 commit。
+* 每个 commit 说清为什么、改了什么、怎么证明的。
+* 最后推送到主线。
