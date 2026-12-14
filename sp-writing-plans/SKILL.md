@@ -1,107 +1,88 @@
 ---
 name: sp-writing-plans
-description: Use when you have a spec or requirements for a multi-step task, before touching code
+description: 有规格或需求、要做多步任务，而尚未动手写代码时使用。
 disable-model-invocation: true
 ---
 
-# Writing Plans
+# 编写计划
 
-## Overview
+## 概览
 
-Write implementation plans for an engineer who has not seen this codebase or this spec. Assume they write idiomatic code in the project's language once they know the exact interface and the exact test, and that they will make a reasonable choice wherever the plan leaves one open. What they cannot know is what you decided: which files, which names and signatures, which values from the spec, which tests prove each task. Document those. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD. Frequent commits.
+为一个没见过这个代码库、也没见过这份规格的工程师写实现计划。假设他们一旦知道确切的接口和确切的测试，就能用项目所用的语言写出地道的代码；也假设在计划留出选择余地的地方，他们会做出合理的选择。他们无从知道的，是你已经决定了什么：哪些文件、哪些名字和签名、规格里的哪些取值、哪些测试证明哪个任务。把这些写下来。把整个计划拆成小步骤任务。DRY。YAGNI。TDD。频繁 commit。
 
-**Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
+**开始时宣布：** "我正在使用 sp-writing-plans 技能创建实现计划。"
 
-**Save plans to:** `openspec/changes/<change>/tasks.md`
+**计划保存到：** `openspec/changes/<change>/tasks.md`
 
-## Scope Check
+## 范围检查
 
-If the spec covers multiple independent subsystems, it should have been broken into sub-project specs during brainstorming. If it wasn't, suggest breaking this into separate plans — one per subsystem. Each plan should produce working, testable software on its own.
+如果规格覆盖多个相互独立的子系统，它本该在头脑风暴阶段就被拆成子项目规格。如果没拆，建议把它拆成几份独立的计划——每个子系统一份。每份计划都应能独立产出可运行、可测试的软件。
 
-## File Structure
+## 文件结构
 
-Before defining tasks, map out which files will be created or modified and what each one is responsible for. This is where decomposition decisions get locked in.
+在定义任务之前，先列出会新建或修改哪些文件，以及每个文件负责什么。分解决策就是在这里定下的。
 
-- Design units with clear boundaries and well-defined interfaces. Each file should have one clear responsibility.
-- You reason best about code you can hold in context at once, and your edits are more reliable when files are focused. Prefer smaller, focused files over large ones that do too much.
-- Files that change together should live together. Split by responsibility, not by technical layer.
-- In existing codebases, follow established patterns. If the codebase uses large files, don't unilaterally restructure - but if a file you're modifying has grown unwieldy, including a split in the plan is reasonable.
+- 按边界清晰、接口明确的单元来设计。每个文件应只有一个清晰的职责。
+- 你对能一次放进上下文的代码推理得最好，文件聚焦时你的修改也更可靠。宁可要小而聚焦的文件，不要大而包揽一切的文件。
+- 会一起修改的文件应放在一起。按职责拆，不按技术层拆。
+- 在已有代码库里，沿用既有模式。如果代码库用的是大文件，不要单方面重构——但如果你要改的文件已经难以管理，把拆分写进计划是合理的。
 
-This structure informs the task decomposition. Each task should produce self-contained changes that make sense independently.
+这个结构决定了任务怎么拆。每个任务都应产出能独立成立的、有意义的改动。
 
-## Task Right-Sizing
+## 任务粒度
 
-A task is the smallest unit that carries its own test cycle and is worth a
-fresh reviewer's gate. When drawing task boundaries: fold setup,
-configuration, scaffolding, and documentation steps into the task whose
-deliverable needs them; split only where a reviewer could meaningfully
-reject one task while approving its neighbor. Each task ends with an
-independently testable deliverable.
+任务是能独立承载自己那一轮测试循环、且值得一个全新上下文的评审者把关的最小单元。划分任务边界时：把搭建、配置、脚手架和文档这些步骤折进真正需要它们的交付物所在的任务里；只在评审者有可能否掉一个任务、同时批准相邻任务的地方拆开。每个任务都以一个可独立测试的交付物收尾。
 
-## Step Granularity
+## 步骤粒度
 
-**Each step is one action with a checkable result:**
-- "Write the failing test" - step
-- "Run it to make sure it fails" - step
-- "Implement the minimal code to make the test pass" - step
-- "Run the tests and make sure they pass" - step
-- "Commit" - step
+**每个步骤是一个动作，结果可检查：**
+- 「编写失败的测试」——一个步骤
+- 「运行它，确认失败」——一个步骤
+- 「写最小实现让测试通过」——一个步骤
+- 「运行测试，确认通过」——一个步骤
+- 「Commit」——一个步骤
 
-## Plan Document Header
+## 计划文档开头
 
-**Every plan MUST start with this header:**
+**每份计划都必须以这个头部开头：**
 
 ```markdown
-# [Feature Name] Implementation Plan
+# [功能名称] 实现计划
 
-**Goal:** [One sentence describing what this builds]
+**目标：** [用一句话说明这个要构建什么]
 
-**Architecture:** [2-3 sentences about approach]
+**架构：** [2-3 句话说明实现思路]
 
-**Tech Stack:** [Key technologies/libraries]
+**技术栈：** [关键技术/库]
 
-**Spec:** [the change's spec this plan implements — the plan
-argues from the spec, so the spec travels with it; executors read both]
+**规格：** [这份计划所实现的规格——计划以规格为依据，所以规格随计划同行；执行者两边都读]
 
-## Global Constraints
+## 全局约束
 
-[The spec's project-wide requirements — version floors, dependency limits,
-naming and copy rules, platform requirements — one line each, with exact
-values copied verbatim from the spec. Every task's requirements implicitly
-include this section.]
+[规格的项目级要求——版本下限、依赖限制、命名与文案规则、平台要求——每条一行，精确取值从规格原样照抄。每个任务的要求都隐含包含本节。]
 
-## Review Focus
+## 评审重点（Review Focus）
 
-[The five input classes or failure modes the spec implies but no task's
-tests exercise that are most likely to bite a person using this software
-— one line each, naming the input or condition and the behavior a
-reasonable person would expect, most likely first. The spec is a vision
-document: it says what the software must do, not everything it will
-meet, and its silence on an input is not permission for that input to
-break the program. Write the list here, once, with the spec in front of
-you. Then, for each line, add the test that pins it to the task that
-owns the code, in that task's own step style.]
+[规格隐含、但没有任何任务的测试覆盖、又最可能让使用者踩坑的五类输入或失败模式——每条一行，写明输入或条件，以及一个理性人会预期的行为，最可能的排在前面。规格是一份愿景文档：它说明软件必须做什么，而不是软件会遇到的一切；它对某种输入保持沉默，不等于允许该输入弄坏程序。趁规格就在手边，把这份清单一次性写在这里。然后逐行补上对应的测试，把它钉到拥有这段代码的任务里，用那个任务自己的步骤风格。]
 
 ---
 ```
 
-## Task Structure
+## 任务结构
 
 ````markdown
-### Task N: [Component Name]
+### 任务 N：[组件名称]
 
-**Files:**
-- Create: `exact/path/to/file.py`
-- Modify: `exact/path/to/existing.py:123-145`
-- Test: `tests/exact/path/to/test.py`
+**文件：**
+- 创建：`exact/path/to/file.py`
+- 修改：`exact/path/to/existing.py:123-145`
+- 测试：`tests/exact/path/to/test.py`
 
-**Interfaces:**
-- Consumes: [what this task uses from earlier tasks — exact signatures]
-- Produces: [what later tasks rely on — exact function names, parameter
-  and return types. A task's implementer sees only their own task; this
-  block is how they learn the names and types neighboring tasks use.]
+**接口：**
+- 使用：[这个任务从前面任务用到什么——精确签名]
+- 提供：[后面任务依赖什么——精确的函数名、参数与返回类型。一个任务的实现者只看到自己这个任务；这一块就是他们得知相邻任务所用名字与类型的途径。]
 
-- [ ] **Step 1: Write the failing test**
+- [ ] **步骤 1：编写失败的测试**
 
 ```python
 def test_specific_behavior():
@@ -109,23 +90,21 @@ def test_specific_behavior():
     assert result == expected
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [ ] **步骤 2：运行测试，确认失败**
 
-Run: `pytest tests/path/test.py::test_name -v`
-Expected: FAIL with "function not defined"
+运行：`pytest tests/path/test.py::test_name -v`
+预期：FAIL，报错 "function not defined"
 
-- [ ] **Step 3: Implement `function(input: InputType) -> ResultType` in `exact/path/to/file.py`**
+- [ ] **步骤 3：在 `exact/path/to/file.py` 中实现 `function(input: InputType) -> ResultType`**
 
-One line on the approach when the signature and the test leave a choice
-(which library call, which data structure); a code block only for an
-algorithm they do not determine.
+当签名和测试还留有选择余地时（调哪个库函数、用哪种数据结构），用一行说明做法；只有签名和测试决定不了的算法，才给出代码块。
 
-- [ ] **Step 4: Run test to verify it passes**
+- [ ] **步骤 4：运行测试，确认通过**
 
-Run: `pytest tests/path/test.py::test_name -v`
-Expected: PASS
+运行：`pytest tests/path/test.py::test_name -v`
+预期：PASS
 
-- [ ] **Step 5: Commit**
+- [ ] **步骤 5：Commit**
 
 ```bash
 git add tests/path/test.py src/path/file.py
@@ -133,50 +112,35 @@ git commit -m "feat: add specific feature"
 ```
 ````
 
-## What a Step Contains
+## 一个步骤里放什么
 
-A step is done when the implementer can write exactly one reasonable thing
-from it. That is the whole requirement: unambiguous, not complete. Each kind
-of step carries what makes it unambiguous and nothing more:
+当实现者能根据一个步骤恰好写出一种合理的东西时，这个步骤就写完了。要求就这一条：无歧义，而不是完整。每一类步骤只带上让它无歧义的内容，不多带：
 
-- **A test step:** the test's name and its assertions, as code, with the
-  spec's exact values in them.
-- **A code step:** the exact signature (name, parameters, return type), the
-  file it lives in, and the specific values the spec pins. The implementer
-  writes the body. A body appears only for an algorithm the signature and
-  tests do not determine, or for exact copy the spec fixes.
-- **A verification step:** the command to run and the output that means it
-  passed.
-- **A reference to another task:** that task's Interfaces block says what
-  to use; the plan does not repeat that task's code.
+- **测试步骤：** 测试的名字和它的断言，以代码形式给出，里面是规格的确切取值。
+- **代码步骤：** 确切的签名（名字、参数、返回类型）、它所在的文件，以及规格钉死的具体取值。函数体由实现者来写。只有签名和测试决定不了的算法，或者规格规定的逐字文案，才写出函数体。
+- **验证步骤：** 要运行的命令，以及代表通过的输出。
+- **引用另一个任务：** 那个任务的接口块说明要用什么；计划不重复那个任务的代码。
 
-A plan is the set of decisions the implementer cannot make alone. A plan
-longer than the code it describes has written the code instead. Lines that
-decide nothing ("TBD", "handle edge cases", "add appropriate validation",
-"write tests for the above", a type or function no task defines) are the
-opposite failure, and the self-review catches both.
+计划是实现者无法独自作出的那组决定。一份比它所描述的代码还长的计划，等于把代码抄了一遍。什么都没决定的句子（「待定」「处理边界情况」「加上合适的校验」「给上面这些写测试」、某个没有任何任务定义的类型或函数）是反方向的失败，自查会把这两种都抓出来。
 
-## Self-Review
+## 自查
 
-After writing the complete plan, look at the spec with fresh eyes and check the plan against it. This is a checklist you run yourself — not a subagent dispatch.
+写完整个计划后，用新鲜的眼光重看一遍规格，拿计划逐条对照。这是你自己执行的清单——不是派子代理。
 
-**1. Spec coverage:** Skim each section/requirement in the spec. Can you point to a task that implements it? List any gaps.
+**1. 规格覆盖：** 浏览规格的每个章节或每项需求。你能指出实现它的任务吗？列出所有遗漏。
 
-**2. Step scan:** Every step must let the implementer write exactly one reasonable thing, and no step may carry more than that: a line that decides nothing is a gap, a function body the signature and tests already determine is a transcript. Fix both.
+**2. 步骤扫描：** 每个步骤都必须让实现者恰好写出一种合理的东西，任何步骤都不能多带：一句什么都没决定的话是缺口，签名和测试已经定死的函数体是照抄。两种都要改。
 
-**3. Type consistency:** Do the types, method signatures, and property names you used in later tasks match what you defined in earlier tasks? A function called `clearLayers()` in Task 3 but `clearFullLayers()` in Task 7 is a bug.
+**3. 类型一致：** 你在后面任务里用到的类型、方法签名和属性名，与前面任务里定义的一致吗？任务 3 里叫 `clearLayers()`、任务 7 里叫 `clearFullLayers()` 的函数就是个 bug。
 
-**4. Review Focus:** For each input class or failure mode the spec implies, is there a task whose tests exercise it? The five uncovered ones most likely to bite a person go in the Review Focus section, and each line there gets its test added to the owning task. An empty section means you checked and found none, not that you skipped the check.
+**4. 评审重点：** 对规格隐含的每一类输入或每一种失败模式，有没有哪个任务的测试覆盖到它？没被覆盖、最可能伤到使用者的五个写进「评审重点」一节，那里的每一行都要把对应的测试加进拥有这段代码的任务里。这一节空着，意味着你检查过、没发现，而不是你跳过了这项检查。
 
-**5. Proportion:** Compare the plan's length to the spec's. A plan several times longer than the spec it implements is a transcript of the program, not a plan. If code blocks are most of the document, replace bodies with signatures, test names and assertions, and check that each step is still unambiguous.
+**5. 篇幅比例：** 拿计划和规格比一比长度。比它实现的规格长好几倍的计划，是程序的抄本，不是计划。如果代码块占了文档的大半，就把函数体换成签名、测试名和断言，再检查每个步骤是否仍然无歧义。
 
-If you find issues, fix them inline. No need to re-review — just fix and move on. If you find a spec requirement with no task, add the task.
+发现问题就地改掉。不用再复查一遍——改完继续往下走。如果发现某条规格需求没有对应的任务，就把任务补上。
 
-## Execution Handoff
+## 执行交接
 
-Once the plan is saved and self-reviewed, this skill is done. Link the
-file for your human partner to read, say what it covers and anything you
-decided on your own, and stop.
+计划保存好并自查完，这个技能就做完了。把文件链接给你的人类伙伴阅读，说明它覆盖什么、哪些是你自己定的，然后停下。
 
-Execution is `/openspec-apply-change`, run by your human partner. Do not
-start implementing here.
+执行是 `/openspec-apply-change`，由你的人类伙伴来跑。不要在这里开始实现。

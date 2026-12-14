@@ -1,63 +1,63 @@
-# Condition-Based Waiting
+# 基于条件的等待
 
-## Overview
+## 概述
 
-Flaky tests often guess at timing with arbitrary delays. This creates race conditions where tests pass on fast machines but fail under load or in CI.
+不稳定的测试常常靠固定延迟去猜时间。这会带来竞态：测试在快机器上过，在负载高或 CI 里就挂。
 
-**Core principle:** Wait for the actual condition you care about, not a guess about how long it takes.
+**核心原则：** 等你真正关心的那个条件，而不是猜它要花多久。
 
-## When to Use
+## 何时使用
 
 ```dot
 digraph when_to_use {
-    "Test uses setTimeout/sleep?" [shape=diamond];
-    "Testing timing behavior?" [shape=diamond];
-    "Document WHY timeout needed" [shape=box];
-    "Use condition-based waiting" [shape=box];
+    "测试使用 setTimeout/sleep？" [shape=diamond];
+    "在测时序行为？" [shape=diamond];
+    "记录为什么需要超时" [shape=box];
+    "使用基于条件的等待" [shape=box];
 
-    "Test uses setTimeout/sleep?" -> "Testing timing behavior?" [label="yes"];
-    "Testing timing behavior?" -> "Document WHY timeout needed" [label="yes"];
-    "Testing timing behavior?" -> "Use condition-based waiting" [label="no"];
+    "测试使用 setTimeout/sleep？" -> "在测时序行为？" [label="是"];
+    "在测时序行为？" -> "记录为什么需要超时" [label="是"];
+    "在测时序行为？" -> "使用基于条件的等待" [label="否"];
 }
 ```
 
-**Use when:**
-- Tests have arbitrary delays (`setTimeout`, `sleep`, `time.sleep()`)
-- Tests are flaky (pass sometimes, fail under load)
-- Tests timeout when run in parallel
-- Waiting for async operations to complete
+**使用场景：**
+- 测试里有固定延迟（`setTimeout`、`sleep`、`time.sleep()`）
+- 测试不稳定（有时过，负载一高就挂）
+- 测试并行跑时超时
+- 等异步操作完成
 
-**Don't use when:**
-- Testing actual timing behavior (debounce, throttle intervals)
-- Always document WHY if using arbitrary timeout
+**不要用在：**
+- 测试真的在验证时序行为（debounce、throttle 的间隔）
+- 如果确实要用固定超时，必须写清楚为什么
 
-## Core Pattern
+## 核心模式
 
 ```typescript
-// ❌ BEFORE: Guessing at timing
+// ❌ 改前：猜时间
 await new Promise(r => setTimeout(r, 50));
 const result = getResult();
 expect(result).toBeDefined();
 
-// ✅ AFTER: Waiting for condition
+// ✅ 改后：等条件
 await waitFor(() => getResult() !== undefined);
 const result = getResult();
 expect(result).toBeDefined();
 ```
 
-## Quick Patterns
+## 速查模式
 
-| Scenario | Pattern |
+| 场景 | 模式 |
 |----------|---------|
-| Wait for event | `waitFor(() => events.find(e => e.type === 'DONE'))` |
-| Wait for state | `waitFor(() => machine.state === 'ready')` |
-| Wait for count | `waitFor(() => items.length >= 5)` |
-| Wait for file | `waitFor(() => fs.existsSync(path))` |
-| Complex condition | `waitFor(() => obj.ready && obj.value > 10)` |
+| 等事件 | `waitFor(() => events.find(e => e.type === 'DONE'))` |
+| 等状态 | `waitFor(() => machine.state === 'ready')` |
+| 等数量 | `waitFor(() => items.length >= 5)` |
+| 等文件 | `waitFor(() => fs.existsSync(path))` |
+| 复杂条件 | `waitFor(() => obj.ready && obj.value > 10)` |
 
-## Implementation
+## 实现
 
-Generic polling function:
+通用轮询函数：
 ```typescript
 async function waitFor<T>(
   condition: () => T | undefined | null | false,
@@ -74,42 +74,42 @@ async function waitFor<T>(
       throw new Error(`Timeout waiting for ${description} after ${timeoutMs}ms`);
     }
 
-    await new Promise(r => setTimeout(r, 10)); // Poll every 10ms
+    await new Promise(r => setTimeout(r, 10)); // 每 10ms 轮询一次
   }
 }
 ```
 
-See `condition-based-waiting-example.ts` in this directory for complete implementation with domain-specific helpers (`waitForEvent`, `waitForEventCount`, `waitForEventMatch`) from actual debugging session.
+完整实现（含一次真实调试会话里的领域辅助函数 `waitForEvent`、`waitForEventCount`、`waitForEventMatch`）见本目录的 `condition-based-waiting-example.ts`。
 
-## Common Mistakes
+## 常见错误
 
-**❌ Polling too fast:** `setTimeout(check, 1)` - wastes CPU
-**✅ Fix:** Poll every 10ms
+**❌ 轮询太快：** `setTimeout(check, 1)`——白费 CPU
+**✅ 改法：** 每 10ms 轮询一次
 
-**❌ No timeout:** Loop forever if condition never met
-**✅ Fix:** Always include timeout with clear error
+**❌ 没有超时：** 条件永远不满足就会死循环
+**✅ 改法：** 始终带上超时，并给出清楚的错误
 
-**❌ Stale data:** Cache state before loop
-**✅ Fix:** Call getter inside loop for fresh data
+**❌ 数据过期：** 循环之前就把状态缓存下来
+**✅ 改法：** 在循环里调用 getter 拿新数据
 
-## When Arbitrary Timeout IS Correct
+## 什么时候固定超时才是对的
 
 ```typescript
-// Tool ticks every 100ms - need 2 ticks to verify partial output
-await waitForEvent(manager, 'TOOL_STARTED'); // First: wait for condition
-await new Promise(r => setTimeout(r, 200));   // Then: wait for timed behavior
-// 200ms = 2 ticks at 100ms intervals - documented and justified
+// tool 每 100ms tick 一次——需要 2 个 tick 才能验证部分输出
+await waitForEvent(manager, 'TOOL_STARTED'); // 先：等条件
+await new Promise(r => setTimeout(r, 200));   // 再：等定时行为
+// 200ms = 100ms 间隔下的 2 个 tick——有记录、有依据
 ```
 
-**Requirements:**
-1. First wait for triggering condition
-2. Based on known timing (not guessing)
-3. Comment explaining WHY
+**要求：**
+1. 先等触发条件
+2. 基于已知时序（不是猜）
+3. 用注释说明为什么
 
-## Real-World Impact
+## 实际效果
 
-From debugging session (2025-10-03):
-- Fixed 15 flaky tests across 3 files
-- Pass rate: 60% → 100%
-- Execution time: 40% faster
-- No more race conditions
+来自一次调试会话（2025-10-03）：
+- 修好 3 个文件里的 15 个不稳定测试
+- 通过率：60% → 100%
+- 执行时间快了 40%
+- 不再有竞态

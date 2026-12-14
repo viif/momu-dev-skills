@@ -1,96 +1,96 @@
 ---
 name: sp-review
-description: Use when completing tasks, implementing major features, or before merging to verify work meets requirements
+description: 完成任务、实现重要功能后，或在合并前验证成果是否符合需求时使用。
 disable-model-invocation: true
 ---
 
-# Requesting Code Review
+# 请求代码评审
 
-Dispatch a code reviewer subagent to catch issues before they cascade. The reviewer gets precisely crafted context for evaluation — never your session's history.
+派一个代码评审子代理，在问题级联之前把它们抓住。评审者拿到的是为评估精心组织的上下文——绝不是你这次会话的历史。
 
-**Core principle:** Review early, review often.
+**核心原则：** 尽早评审，经常评审。
 
-## When to Request Review
+## 何时请求评审
 
-**Mandatory:**
-- After each task in subagent-driven development
-- After completing major feature
-- Before merge to main
+**必须：**
+- 子代理驱动的开发中，每个任务完成后
+- 完成重要功能后
+- 合并到 main 前
 
-**Optional but valuable:**
-- When stuck (fresh perspective)
-- Before refactoring (baseline check)
-- After fixing complex bug
+**可选但有价值：**
+- 卡住时（换个新鲜视角）
+- 重构前（建立基线）
+- 修完复杂 bug 后
 
-## How to Request
+## 如何请求
 
-**1. Get git SHAs:**
+**1. 取 git SHA：**
 ```bash
-BASE_SHA=$(git rev-parse HEAD~1)  # or: git merge-base origin/main HEAD
+BASE_SHA=$(git rev-parse HEAD~1)  # 或：git merge-base origin/main HEAD
 HEAD_SHA=$(git rev-parse HEAD)
 ```
 
-**2. Dispatch code reviewer subagent:**
+**2. 派代码评审子代理：**
 
-Dispatch a `general-purpose` subagent, filling the template at [code-reviewer.md](code-reviewer.md)
+派一个 `general-purpose` 子代理，填写 [code-reviewer.md](code-reviewer.md) 里的模板。
 
-**Placeholders:**
-- `{DESCRIPTION}` - Brief summary of what you built
-- `{PLAN_OR_REQUIREMENTS}` - What it should do
-- `{BASE_SHA}` - Starting commit
-- `{HEAD_SHA}` - Ending commit
+**占位符：**
+- `{DESCRIPTION}`——所建内容的简述
+- `{PLAN_OR_REQUIREMENTS}`——它应该做什么
+- `{BASE_SHA}`——起始 commit
+- `{HEAD_SHA}`——结束 commit
 
-**3. Act on feedback:**
-- Fix Critical issues immediately
-- Fix Important issues before proceeding
-- Note Minor issues for later
-- Push back if reviewer is wrong (with reasoning)
+**3. 按反馈行动：**
+- Critical 问题立即修
+- Important 问题在继续之前修完
+- Minor 问题记下来，稍后处理
+- 评审者有错就用技术理由驳回
 
-## Example
+## 示例
 
 ```
-[Just completed Task 2: Add verification function]
+[刚完成任务 2：添加验证函数]
 
-You: Let me request code review before proceeding.
+你：我先请求代码评审，再往下做。
 
-BASE_SHA=$(git log --oneline | grep "Task 1" | head -1 | cut -d' ' -f1)
+BASE_SHA=$(git log --oneline | grep "任务 1" | head -1 | cut -d' ' -f1)
 HEAD_SHA=$(git rev-parse HEAD)
 
-[Dispatch code reviewer subagent]
-  DESCRIPTION: Added verifyIndex() and repairIndex() with 4 issue types
-  PLAN_OR_REQUIREMENTS: Task 2 from docs/superpowers/plans/deployment-plan.md
+[派代码评审子代理]
+  DESCRIPTION: 新增 verifyIndex() 与 repairIndex()，覆盖 4 类问题
+  PLAN_OR_REQUIREMENTS: 任务 2，来自 openspec/changes/<change>/tasks.md
   BASE_SHA: a7981ec
   HEAD_SHA: 3df7661
 
-[Subagent returns]:
-  Strengths: Clean architecture, real tests
-  Issues:
-    Important: Missing progress indicators
-    Minor: Magic number (100) for reporting interval
-  Assessment: Ready to proceed
+[子代理返回]：
+  优点：架构清晰，测试都是真实的
+  问题：
+    Important: 缺少进度提示
+    Minor: 报告间隔用了魔法数字（100）
+  评估：可以继续
 
-You: [Fix progress indicators]
-[Continue to Task 3]
+你：[修好进度提示]
+[继续任务 3]
 ```
 
-## Common Rationalizations
+## 常见借口
 
-| Excuse | Reality |
+| 借口 | 现实 |
 |--------|---------|
-| "I'll just review the diff myself instead of dispatching a reviewer" | You're the coordinator — reviewing the diff inline burns the context window you need to keep driving the work. Dispatch a reviewer subagent: the diff and the evaluation live in its context, and only the findings come back to you. |
-| "The reviewer needs my whole session history to understand the change" | Hand it precisely crafted context, never your session's history. That keeps the reviewer on the work product, not your thought process. |
+| 「我不派评审者，自己把 diff 看一遍就行」 | 你是协调者——在内联会话里评审 diff，会烧掉你继续推进工作所需的上下文窗口。派一个评审子代理：diff 和评估都待在它的上下文里，只有发现回到你这里。 |
+| 「评审者得拿到我整段会话历史，才能理解这次改动」 | 交给它精心组织的上下文，绝不交会话历史。这样评审者盯的是工作产物，而不是你的思考过程。 |
 
-## Red Flags
+## 危险信号
 
-**Never:**
-- Skip review because "it's simple"
-- Ignore Critical issues
-- Proceed with unfixed Important issues
-- Argue with valid technical feedback
+**绝不：**
+- 因为「很简单」就跳过评审
+- 忽略 Critical 问题
+- 带着没修的 Important 问题往下走
+- 跟站得住的技术反馈争辩
 
-**If reviewer wrong:**
-- Push back with technical reasoning
-- Show the code and the tests that prove it works
-- Request clarification
+**如果评审者错了：**
+- 用技术理由驳回
+- 拿出代码和能证明它跑得通的测试
+- 要求澄清
 
-See template at: [code-reviewer.md](code-reviewer.md)
+模板见：[code-reviewer.md](code-reviewer.md)

@@ -1,77 +1,77 @@
 ---
 name: sp-tdd
-description: Use when implementing any feature or bugfix, before writing implementation code
+description: 实现任何功能或修复 bug 时使用，在编写实现代码之前。
 disable-model-invocation: true
 ---
 
-# Test-Driven Development (TDD)
+# 测试驱动开发（TDD）
 
-## Overview
+## 概述
 
-Write the test first. Watch it fail. Write minimal code to pass.
+先写测试。看它失败。写最少的代码让它通过。
 
-**Core principle:** If you didn't watch the test fail, you don't know if it tests the right thing.
+**核心原则：** 没有亲眼看到测试失败，就不知道它测的是不是对的东西。
 
-**Violating the letter of the rules is violating the spirit of the rules.**
+**违反规则的字面意思，就是违反规则的精神。**
 
-## When to Use
+## 何时使用
 
-**Always:**
-- New features
-- Bug fixes
-- Refactoring
-- Behavior changes
+**始终：**
+- 新功能
+- 修复 bug
+- 重构
+- 行为变更
 
-**Exceptions (ask your human partner):**
-- Throwaway prototypes
-- Generated code
-- Configuration files
+**例外（先问你的人类伙伴）：**
+- 一次性原型
+- 生成的代码
+- 配置文件
 
-Thinking "skip TDD just this once"? Stop. That's rationalization.
+想着「就这一次，跳过 TDD」？停下来。那是自我合理化。
 
-## The Iron Law
+## 铁律
 
 ```
-NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
+没有先失败的测试，就不写生产代码
 ```
 
-Write code before the test? Delete it. Start over.
+先写了代码再写测试？删掉它。从头来过。
 
-**No exceptions:**
-- Don't keep it as "reference"
-- Don't "adapt" it while writing tests
-- Don't look at it
-- Delete means delete
+**没有例外：**
+- 不要把它留作「参考」
+- 不要在写测试时「改编」它
+- 不要看它
+- 删掉就是删掉
 
-Implement fresh from tests. Period.
+从测试出发，重新实现。句号。
 
-## Red-Green-Refactor
+## 红-绿-重构
 
 ```dot
 digraph tdd_cycle {
     rankdir=LR;
-    red [label="RED\nWrite failing test", shape=box, style=filled, fillcolor="#ffcccc"];
-    verify_red [label="Verify fails\ncorrectly", shape=diamond];
-    green [label="GREEN\nMinimal code", shape=box, style=filled, fillcolor="#ccffcc"];
-    verify_green [label="Verify passes\nAll green", shape=diamond];
-    refactor [label="REFACTOR\nClean up", shape=box, style=filled, fillcolor="#ccccff"];
-    next [label="Next", shape=ellipse];
+    red [label="红灯\n写一个失败的测试", shape=box, style=filled, fillcolor="#ffcccc"];
+    verify_red [label="确认失败\n原因正确", shape=diamond];
+    green [label="绿灯\n最少代码", shape=box, style=filled, fillcolor="#ccffcc"];
+    verify_green [label="验证通过\n全部通过", shape=diamond];
+    refactor [label="重构\n清理代码", shape=box, style=filled, fillcolor="#ccccff"];
+    next [label="下一个", shape=ellipse];
 
     red -> verify_red;
-    verify_red -> green [label="yes"];
-    verify_red -> red [label="wrong\nfailure"];
+    verify_red -> green [label="是"];
+    verify_red -> red [label="失败的\n原因不对"];
     green -> verify_green;
-    verify_green -> refactor [label="yes"];
-    verify_green -> green [label="no"];
-    refactor -> verify_green [label="stay\ngreen"];
+    verify_green -> refactor [label="是"];
+    verify_green -> green [label="否"];
+    refactor -> verify_green [label="保持\n通过"];
     verify_green -> next;
     next -> red;
 }
 ```
 
-### RED - Write Failing Test
+### 红灯：编写失败的测试
 
-Write one minimal test showing what should happen.
+写一个最小的测试，展示期望行为。
 
 <Good>
 ```typescript
@@ -89,7 +89,7 @@ test('retries failed operations 3 times', async () => {
   expect(attempts).toBe(3);
 });
 ```
-Clear name, tests real behavior, one thing
+名称清晰，测试真实行为，只测一件事
 </Good>
 
 <Bad>
@@ -103,34 +103,34 @@ test('retry works', async () => {
   expect(mock).toHaveBeenCalledTimes(3);
 });
 ```
-Vague name, tests mock not code
+名称含糊，测试的是 mock 而非代码
 </Bad>
 
-**Requirements:**
-- One behavior
-- Clear name
-- Real code (no mocks unless unavoidable)
+**要求：**
+- 一个行为
+- 清晰的名称
+- 使用真实代码（非必要不用 mock）
 
-### Verify RED - Watch It Fail
+### 验证红灯：看它失败
 
-**MANDATORY. Never skip.**
+**必须执行。绝不跳过。**
 
 ```bash
 npm test path/to/test.test.ts
 ```
 
-Confirm:
-- Test fails (not errors)
-- Failure message is expected
-- Fails because feature missing (not typos)
+确认：
+- 测试失败（而不是报错）
+- 失败信息符合预期
+- 失败原因是功能缺失（不是拼写错误）
 
-**Test passes?** You're testing existing behavior. Fix test.
+**测试通过了？** 你在测已有的行为。改测试。
 
-**Test errors?** Fix error, re-run until it fails correctly.
+**测试报错了？** 修错误，重跑，直到它按预期失败。
 
-### GREEN - Minimal Code
+### 绿灯：最少的代码
 
-Write simplest code to pass the test.
+写最简单的代码让测试通过。
 
 <Good>
 ```typescript
@@ -145,7 +145,7 @@ async function retryOperation<T>(fn: () => Promise<T>): Promise<T> {
   throw new Error('unreachable');
 }
 ```
-Just enough to pass
+刚好够通过
 </Good>
 
 <Bad>
@@ -161,104 +161,96 @@ async function retryOperation<T>(
   // YAGNI
 }
 ```
-Over-engineered
+过度设计
 </Bad>
 
-Don't add features, refactor other code, or "improve" beyond the test.
+不要加功能、不要重构其他代码、不要超出测试去做「改进」。
 
-### Verify GREEN - Watch It Pass
+### 验证绿灯：看它通过
 
-**MANDATORY.**
+**必须执行。**
 
 ```bash
 npm test path/to/test.test.ts
 ```
 
-Confirm:
-- Test passes
-- Other tests still pass
-- Output pristine (no errors, warnings)
+确认：
+- 测试通过
+- 其他测试仍然通过
+- 输出干净（没有错误、警告）
 
-**Test fails?** Fix code, not test.
+**测试失败了？** 改代码，不改测试。
 
-**Other tests fail?** Fix now.
+**其他测试失败了？** 现在就修。
 
-**"Other tests" means the project's suite, not just your file.** A
-green run of the test you wrote is not a green suite. Before you call
-the change done, run the project's test command (bare `pytest`,
-`npm test`, `cargo test` — whatever the repo uses) even when your task
-named only one test file. A scope statement in your task bounds the
-deliverable, not your verification. Any failure that run shows —
-including one you didn't cause — goes in your report by name; a red
-test you watched scroll past and didn't mention is a report falsified
-by omission.
+**「其他测试」指的是项目的整个测试套件，不只是你那个文件。** 你写的那个测试跑绿了，不等于测试套件是绿的。在宣布改动完成之前，运行项目的测试命令（裸跑 `pytest`、`npm test`、`cargo test`——仓库用什么就用什么），哪怕你的任务只点名了一个测试文件。任务里的范围说明限定的是交付物，不是你的验证。那次运行暴露出的每一个失败——包括不是你造成的——都要点名写进报告；看着一个红色测试滚过去却不提，就是靠遗漏伪造报告。
 
-### REFACTOR - Clean Up
+### 重构：清理代码
 
-After green only:
-- Remove duplication
-- Improve names
-- Extract helpers
+只在通过之后：
+- 去掉重复
+- 改进命名
+- 抽出辅助函数
 
-Keep tests green. Don't add behavior.
+保持测试通过。不要加行为。
 
-### Repeat
+### 重复
 
-Next failing test for next feature.
+为下一个功能写下一条失败的测试。
 
-## Good Tests
+## 好的测试
 
-| Quality | Good | Bad |
+| 品质 | 好 | 差 |
 |---------|------|-----|
-| **Minimal** | One thing. "and" in name? Split it. | `test('validates email and domain and whitespace')` |
-| **Clear** | Name describes behavior | `test('test1')` |
-| **Shows intent** | Demonstrates desired API | Obscures what code should do |
+| **最小** | 只做一件事。名称里有「和」？拆开。 | `test('validates email and domain and whitespace')` |
+| **清晰** | 名称描述行为 | `test('test1')` |
+| **体现意图** | 演示期望的 API | 掩盖代码该做什么 |
 
-When writing or changing any test, read [writing-good-tests.md](writing-good-tests.md) for the rules that keep tests honest:
-- Name the production change that would make the test fail — before writing it
-- Assert on real behavior, never on mock behavior
-- Keep test-only code in test utilities, out of production classes
-- Understand a dependency's side effects before mocking it
+编写或改动任何测试时，读 [writing-good-tests.md](writing-good-tests.md)，了解让测试保持诚实的规则：
+- 在写测试之前，先说出会让这个测试失败的那处生产代码改动
+- 断言真实行为，绝不断言 mock 行为
+- 只在测试里用的代码放进测试工具，不要放进生产类
+- 在 mock 一个依赖之前，先弄清它的副作用
 
-## Common Rationalizations
+## 常见借口
 
-| Excuse | Reality |
+| 借口 | 现实 |
 |--------|---------|
-| "Too simple to test" | Simple code breaks. Test takes 30 seconds. |
-| "I'll test after" | Tests written after pass immediately — which proves nothing. They may test the wrong thing, test the implementation instead of the behavior, or miss the edge case you forgot. You never watched it fail, so you never proved it can catch the bug. Test-first forces that failure. |
-| "Tests after achieve same goals (spirit not ritual)" | Tests-after answer "what does this do?"; tests-first answer "what should this do?" Tests written after are biased by the code you already wrote — you verify the cases you remembered, not the ones you'd have discovered. Coverage without proof the tests work. |
-| "Already manually tested" | Manual testing is ad-hoc: no record of what you covered, no way to re-run it when the code changes, easy to forget cases under pressure. "Worked when I tried it" ≠ comprehensive. Automated tests run the same way every time. |
-| "Deleting X hours is wasteful" | Sunk cost fallacy — that time is already spent either way. The real choice: rewrite with TDD (high confidence) vs. keep it and bolt tests on after (low confidence, likely bugs). Keeping code you can't trust is the waste. |
-| "Keep as reference, write tests first" | You'll adapt it. That's testing after. Delete means delete. |
-| "Need to explore first" | Fine. Throw away exploration, start with TDD. |
-| "Test hard = design unclear" | Listen to test. Hard to test = hard to use. |
-| "TDD will slow me down" | TDD IS the pragmatic path: catches bugs before commit, prevents regressions, lets you refactor without fear. "Pragmatic" shortcuts mean debugging in production — slower, not faster. |
-| "Manual test faster" | Manual doesn't prove edge cases. You'll re-test every change. |
-| "Existing code has no tests" | You're improving it. Add tests for existing code. |
+| 「太简单，不用测」 | 简单的代码也会坏。写测试只要 30 秒。 |
+| 「我之后再补测试」 | 后补的测试会立刻通过——而立刻通过什么都证明不了。它可能测错了对象、测的是实现而不是行为，也可能漏掉你忘掉的边界情况。你从未看它失败过，所以从未证明它能抓住那个 bug。测试先行，强制制造那次失败。 |
+| 「后补测试也能达到同样目标（重精神不重仪式）」 | 后补的测试回答的是「这段代码做了什么」；先行的测试回答的是「它应该做什么」。后补的测试被你已写好的代码带偏——你验证的是你记得的情况，而不是你本该发现的情况。有覆盖率，却没有测试有效的证明。 |
+| 「我已经手动测过了」 | 手动测试是临时的：没有覆盖记录，代码一变就没法重跑，压力下容易漏掉情况。「我试的时候是好的」≠ 全面。自动化测试每次都按同样的方式跑。 |
+| 「删掉 X 小时的工作太浪费」 | 沉没成本谬误——那些时间无论如何都已经花掉了。真正的选择是：用 TDD 重写（高信心）对比留着它、之后再补测试（低信心，很可能有 bug）。留着你无法信任的代码才是浪费。 |
+| 「留作参考，先写测试」 | 你会去改编它。那就是后补测试。删掉就是删掉。 |
+| 「得先探索一下」 | 可以。探索完就扔掉，从 TDD 开始。 |
+| 「测试难写 = 设计不清楚」 | 听测试的。难测 = 难用。 |
+| 「TDD 会拖慢我」 | TDD 本身就是务实之路：在 commit 之前抓住 bug，防止回归，让你敢重构。「务实」的捷径意味着到生产环境里调试——更慢，不是更快。 |
+| 「手动测更快」 | 手动测证明不了边界情况。每次改动你都得重测一遍。 |
+| 「现有代码没有测试」 | 你正在改进它。为现有代码补测试。 |
 
-## Red Flags - STOP and Start Over
+## 危险信号——停下来，从头开始
 
-- Code before test
-- Test after implementation
-- Test passes immediately
-- Can't explain why test failed
-- Tests added "later"
-- Rationalizing "just this once"
-- "I already manually tested it"
-- "Tests after achieve the same purpose"
-- "It's about spirit not ritual"
-- "Keep as reference" or "adapt existing code"
-- "Already spent X hours, deleting is wasteful"
-- "TDD is dogmatic, I'm being pragmatic"
-- "This is different because..."
+- 先写代码后写测试
+- 实现之后才写测试
+- 测试立刻通过
+- 说不清测试为什么失败
+- 「之后」再补测试
+- 用「就这一次」自我合理化
+- 「我已经手动测过了」
+- 「后补测试也能达到同样目的」
+- 「关键是精神，不是仪式」
+- 「留作参考」或「改编现有代码」
+- 「已经花了 X 小时，删掉太浪费」
+- 「TDD 太教条，我这是务实」
+- 「这次不一样，因为……」
 
-**All of these mean: Delete code. Start over with TDD.**
+**以上都意味着：删除代码。从 TDD 从头开始。**
 
-## Example: Bug Fix
+## 示例：bug 修复
 
-**Bug:** Empty email accepted
+**bug：** 空 email 被接受
 
-**RED**
+**红灯**
 ```typescript
 test('rejects empty email', async () => {
   const result = await submitForm({ email: '' });
@@ -266,13 +258,13 @@ test('rejects empty email', async () => {
 });
 ```
 
-**Verify RED**
+**验证红灯**
 ```bash
 $ npm test
 FAIL: expected 'Email required', got undefined
 ```
 
-**GREEN**
+**绿灯**
 ```typescript
 function submitForm(data: FormData) {
   if (!data.email?.trim()) {
@@ -282,50 +274,50 @@ function submitForm(data: FormData) {
 }
 ```
 
-**Verify GREEN**
+**验证绿灯**
 ```bash
 $ npm test
 PASS
 ```
 
-**REFACTOR**
-Extract validation for multiple fields if needed.
+**重构**
+如果多个字段都需要，抽出校验逻辑。
 
-## Verification Checklist
+## 验证清单
 
-Before marking work complete:
+在标记工作完成之前：
 
-- [ ] Every new function/method has a test
-- [ ] Watched each test fail before implementing
-- [ ] Each test failed for expected reason (feature missing, not typo)
-- [ ] Wrote minimal code to pass each test
-- [ ] All tests pass
-- [ ] Output pristine (no errors, warnings)
-- [ ] Tests use real code (mocks only if unavoidable)
-- [ ] Edge cases and errors covered
+- [ ] 每个新函数/方法都有测试
+- [ ] 实现之前看过每个测试失败
+- [ ] 每个测试都因预期原因失败（功能缺失，而不是拼写错误）
+- [ ] 写最少的代码让每个测试通过
+- [ ] 所有测试通过
+- [ ] 输出干净（没有错误、警告）
+- [ ] 测试用真实代码（非必要不用 mock）
+- [ ] 覆盖边界情况与错误
 
-Can't check all boxes? You skipped TDD. Start over.
+有勾不上的？你跳过了 TDD。重来。
 
-## When Stuck
+## 卡住时
 
-| Problem | Solution |
+| 问题 | 解法 |
 |---------|----------|
-| Don't know how to test | Write wished-for API. Write assertion first. Ask your human partner. |
-| Test too complicated | Design too complicated. Simplify interface. |
-| Must mock everything | Code too coupled. Use dependency injection. |
-| Test setup huge | Extract helpers. Still complex? Simplify design. |
+| 不知道怎么写测试 | 写出期望的 API。先写断言。问你的人类伙伴。 |
+| 测试太复杂 | 设计太复杂。简化接口。 |
+| 什么都得 mock | 代码耦合太重。用依赖注入。 |
+| 测试搭建太大 | 抽出辅助函数。还是复杂？简化设计。 |
 
-## Debugging Integration
+## 与调试结合
 
-Bug found? Write failing test reproducing it. Follow TDD cycle. Test proves fix and prevents regression.
+发现 bug？写一个能复现它的失败测试。走 TDD 循环。测试证明修复有效，并防止回归。
 
-Never fix bugs without a test.
+没有测试，绝不修 bug。
 
-## Final Rule
+## 最终规则
 
 ```
-Production code → test exists and failed first
-Otherwise → not TDD
+生产代码 → 测试已存在且先失败
+否则 → 不是 TDD
 ```
 
-No exceptions without your human partner's permission.
+没有你的人类伙伴的许可，不得有例外。

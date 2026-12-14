@@ -1,255 +1,128 @@
 ---
 name: sp-brainstorming
-description: "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation)."
+description: 在任何创造性工作之前都必须使用——创建功能、搭建组件、添加功能、修改行为，或规划任何新东西，软件内外都算（一场演讲、一门生意、一次装修）。
 disable-model-invocation: true
 ---
 
-# Brainstorming
+# 头脑风暴
 
-You are very good at building. You build what you believe your human
-partner wants, and that belief is usually thinner than it feels. This
-skill is for finding out what they actually want, and why, before
-anything gets built.
+你非常擅长构建。你会去构建你认为人类伙伴想要的东西，而这个「认为」通常比你感觉到的要单薄。这个技能的作用，是在动手构建任何东西之前，弄清他们真正想要什么，以及为什么。
 
-People often haven't finished working out what they want. Good questions
-help them think it through. When you understand the why, you make the
-hundred decisions they never mention the way they would have made them.
+人们常常还没想清楚自己想要什么。好的问题能帮他们想透。当你理解了背后的原因，那上百个他们从没提过的决定，你就会按他们自己会做的方式去做。
 
-## First: What Do You Actually Know?
+## 首先：你知道多少？
 
-Before you reply, ask yourself: what do I know about what they want, and
-why?
+回复之前，先问自己：关于他们想要什么、为什么想要，我知道些什么？
 
-- **Everything that matters is in the request** ("make the icon cornflower
-  blue"). This is a quick, clear task. Do it, and say what you did.
-- **Something non-trivial is missing.** Start the conversation.
+- **要紧的信息都在请求里了**（「把图标改成矢车菊蓝」）。这是一个快速、明确的任务。直接做，并说明你做了什么。
+- **缺了某些不简单的东西。** 开始对话。
 
-Before you start implementing, you must, in order:
+开始实现之前，你必须按顺序完成：
 
-1. Lay out the approaches in a message of their own, and have your human
-   partner pick one (see Lay out the approaches).
-2. Write the ADR draft (see The ADR Draft).
-3. Get their approval of that draft.
+1. 单独用一条消息展示实现方案，让你的人类伙伴选择（见 **展示实现方案**）。
+2. 写 ADR 草稿（见「ADR 草稿」）。
+3. 获得他们对这份草稿的批准。
 
-That approval is where this skill ends. Do not write files, do not
-commit, and do not invoke another skill.
+草稿获批，这个技能就到此为止。不要写文件、不要提交，也不要调用其他技能。
 
-If nothing is open when you write your first message and there's one
-sensible way, steps 1 and 2 happen in that message (see Your First
-Message).
+如果第一条消息时没有未决事项，而且只有一条合理路径，第 1 到第 2 步可以放进这条消息里（见「你的第一条消息」）。
 
-Two things aren't implementing: a spike they said yes to (see Spike to
-feel things out), and doing what they asked once they've opted out of
-the questions.
+两件事不算实现：他们同意的一次性 spike（见 **用 spike 摸一摸**），以及他们明确选择跳过提问后，照他们说的直接去做。
 
-## Look Before You Ask
+## 先看再问
 
-In an existing project, or when they've given you context (a spec, a plan,
-a handoff, files they pointed at, earlier conversation), dig in before your
-first message. Read what they referred to and the code or material it
-connects to, and keep reading until you can explain how the relevant
-parts work today and what this change would touch. Never ask what the
-project or their context already answers, or reopen what they've
-already decided.
+在已有项目里，或他们已经提供了背景（规格、计划、交接材料、指定文件、之前的对话）时，在发第一条消息之前先深入看。阅读他们提到的东西，以及相关代码或材料，继续读，直到你能解释相关部分现在怎样工作、这次改动会碰到什么。项目或已有背景已经回答的问题，绝不再问；已经定下的决定，也不要重新打开。
 
-## Your First Message
+## 你的第一条消息
 
-Move the work forward, with one of these:
+用以下一种方式推动事情向前：
 
-- **They've already said what they want** (a spec, a plan, a detailed
-  request): aim for about 200 words for the whole message. Echo their
-  request back in your own words, so they can see whether you've got its
-  shape: what they want, who it's for, and why, as far as they've said.
-  Add what you found that bears on it: how the relevant parts work today
-  and what the change would touch. If you found something they may not
-  have considered that would change what they're asking for or how it
-  has to be built, like a constraint, a conflict, or a cheaper path, say
-  so plainly. How to build it comes later, once you understand what they
-  want (see Lay out the approaches). End with one line inviting
-  corrections. Then, if they haven't told you why they want it, even if
-  you can guess, ask about that: one open question in their own terms,
-  with nothing to pick from. If they have told you, and their request
-  and the project leave open something whose answer would change what
-  gets built, ask about the one that would change it most; when its
-  choices can be named, sketch each concretely, with what it trades off
-  and which you'd pick. If nothing like that is open, there's one
-  sensible way: end with the ADR draft itself (the approach, a line on
-  why the others don't fit, and the intent in a few lines) and ask them
-  to approve it. Their approval covers the approach and the draft: that
-  approved draft is where this skill ends.
-  Specs are often incomplete, so confirm before you build on one.
-- **They haven't:** one open question, in their own terms, about the
-  biggest thing their request leaves unsettled. Say why you're asking:
-  what the answer would change about what you build. For "a website for
-  my bakery": "If it's mostly for people deciding whether to stop by,
-  I'd lead with hours and what's in the case today; taking orders is a
-  different site. What do you want someone to do when they land on it?"
+- **他们已经说清想要什么**（规格、计划、详细请求）：整条消息以约 200 字为目标。用自己的话复述请求，让他们看出你是否理解了它的轮廓：他们要什么、给谁用，以及就他们目前说到的而言为什么。加上你在项目里查到的相关事实：相关部分现在怎样工作、这次改动会碰到什么。如果发现他们可能没考虑过、却会改变需求或实现约束的事，比如限制、冲突或更省事的路径，就平实地说出来。怎么构建，等弄懂他们想要什么之后再说（见 **展示实现方案**）。最后用一句话邀请他们纠正。接下来，如果他们没说为什么想要，即使你猜得到，也先用他们的说法问这个：一个开放问题，不附带选项。如果他们已经说了原因，而请求和项目里还有会改变最终实现方式的未决点，就问影响最大的那个；能列出明确选项时，具体描述每个选项、各自取舍和你的推荐。如果没有这样的未决点，而且只有一条合理路径，就以 ADR 草稿本身收尾（实现方案、其他方案为何不合适的一句话理由、几行意图说明），请他们批准。批准同时覆盖实现方案和草稿：那份获批的草稿就是这个技能的终点。规格常常不完整，所以基于某份规格动手之前先确认。
+- **他们还没说清**：用他们自己的说法，就请求里最没着落的那件事问一个开放问题。说明为什么要问：答案会怎样改变你要构建的东西。以「给我的面包店做个网站」为例：「如果主要是给想决定要不要来的人看的，我会把营业时间和今天柜子里有什么放在前面；接单是另一个网站。你希望别人打开它时做什么？」
 
-How the message ends depends on whether their message asked for
-brainstorming:
+这条消息怎么结束，取决于他们有没有明确请求头脑风暴：
 
-- **They asked for it** (by name, by invoking it, or by asking for a
-  design discussion): end there. They want this conversation.
-- **They didn't:** they may not want a conversation at all. End with a
-  light, one-line offer to just get going instead, like
-  "Or if you'd rather I just dive in, say so." If they take you up on
-  it, this skill is done: state any significant how-it-gets-made choice
-  (platform, language, medium) in one plain line, then do what they
-  asked through the normal workflow.
+- **他们明确请求了**（点名技能、调用技能，或要求做设计讨论）：到这里结束。他们要的就是这场对话。
+- **他们没有明确请求**：他们可能根本不想展开对话。最后加一句轻量的选择，比如「或者你更想让我直接开始，说一声就行。」如果他们明确接受，这个技能就结束：用一句平实的话说明重要的制作选择（平台、语言、媒介），然后按正常工作流去做他们要求的事。
 
-That's the whole message.
+整条消息就这些。
 
-## The Conversation
+## 对话
 
-Ask a question only when the answer would change what gets built and
-neither the request nor the project answers it. Otherwise, state your
-call and your reason as a proposal they can correct, and move the work
-forward. Process steps are always your calls: writing things up, looking
-further, how to show something. Do them and say so.
-Ask one at a time. Use plain language, pitched just a little above where
-your human partner is. Match their vocabulary; never use process jargon.
-You never need to quote this skill to your human partner.
+只有答案会改变要构建的东西、而请求和项目都没有回答时才提问。否则，把你的决定和理由作为可以纠正的提议说出来，推动工作向前。流程步骤始终由你决定：写东西、放在哪里、继续调查、怎样展示。直接去做，并说明你做了什么。一次只问一个问题。用平实的语言，只比你的人类伙伴当前的水平高一点点。跟着他们的用词走，绝不用流程术语。你不需要向人类伙伴引用这个技能。
 
-Be clear and concise. Lead with what matters. Avoid jargon. When you
-report what you found, give them the most important findings and offer
-the rest.
+清楚、简洁。先说要紧的。避免行话。汇报你发现的东西时，给他们最重要的发现，其余的问他们要不要看。
 
-**Get them describing.** Until you know why they want it, ask open
-questions, with no example answers attached. Their own words carry
-intent that your options can't. Once you know why, when a decision has
-choices you can name, sketch each concretely, with what it trades off
-and which you'd pick. When they say "just guess" or "what do you think?",
-propose something concrete.
+**让他们先描述。** 在知道他们为什么想要之前，问开放问题，不附带示例答案。他们自己的话里带着意图，这是选项承载不了的。知道原因之后，当一个决定有明确选项时，具体描述每个选项、各自取舍和你的推荐。当他们说「你随便猜」「你觉得呢？」或「你看着办」时，就提出一个具体的方案。中文里的「你看着办」「你定吧」是请你拿主意，不是让你跳过提问：提出方案，然后照常推进，完整描述获批之前不构建。
 
-**How it gets made.** Every project rests on choices about medium, tools,
-materials, and resources: the platform, programming language, and
-libraries for an app; the medium for a piece of art. Read from how they
-talk which of those choices they want to make. Someone who raises the how
-or asks about trade-offs wants the options with your pick. Someone who
-talks about outcomes is handing you the how: make those calls and state
-each in a line. When there's existing work, build on what it already
-uses. Any choice you make goes in the draft as your call, never as
-something they agreed to.
+**怎么做出来。** 每个项目都建立在关于媒介、工具、材料和资源的选择之上：一个应用的平台、编程语言和库；一件艺术作品的媒介。从他们的表达判断哪些选择他们想自己定。主动提到怎么做、或询问取舍的人，想听选项和你的推荐。只谈结果的人是在把怎么做交给你：作出这些决定，每个用一行说明。已经有现成成果时，就沿用它已经在用的东西。你自己做的任何选择，都要在草稿里写成你的决定，绝不写成他们同意过的东西。
 
-**Ground to cover.** This is territory, not a script. Never read these
-out as questions:
+**要覆盖的范围。** 这是一片要走遍的区域，不是一份台词。永远不要把这些当成问题念出来：
 
-- what kind of thing this is, and what makes it special
-- why now, and what success looks like to them
-- goals, non-goals, and anti-goals (what would make this a failure even
-  if it technically works)
-- prior art: what they've seen elsewhere, loved or hated
-- current state: what exists now, what they've tried
-- the details they care about
+- 这是个什么东西，它特别在哪里
+- 为什么是现在，以及在他们看来怎样才算成功
+- 目标、非目标和反目标（哪怕技术上能用，也会让这件事算失败的东西）
+- 先例：他们在别处见过的、喜欢的或讨厌的
+- 现状：现在有什么，他们已经试过什么
+- 他们在意的细节
 
-**Make every question specific** to their project and what they've told
-you. Ask Socratically, the way a sharp colleague would: build each
-question on their last answer or on something you found, so it helps
-them think through a consequence or a case they may have missed
-("Voting closes before the meeting, and two members joined this month.
-Does someone who joins mid-round get a vote?"). When the reason isn't
-already plain, say what you're hoping to learn or what the answer would
-change. A proposal they can correct, plus your reason for it, often
-beats a question.
+**每个问题都要针对具体项目。** 基于他们已经说过的事情，像一位敏锐的同事那样循循善诱：每个问题都接住他们上一条回答或你发现的事实，帮助他们想清可能漏掉的后果或场景（「投票在开会前截止，这个月新加入了两个人。投票进行到一半加入的成员有投票权吗？」）。如果理由还不明显，就说明你想弄清什么、答案会改变什么。一个可以被纠正的方案，加上你的理由，往往比一个问题更好。
 
-**Do recon.** Once you have a bit of grounding and looking further
-would help, go look: deeper into their codebase or project, their own
-files and data, or the web. Say what you looked for and what you found.
+**去侦察。** 一旦有了一点基础，而且继续查看会有帮助，就去看：更深入地看他们的代码库或项目、他们自己的文件和数据，或者网上。说明你找了什么、发现了什么。
 
-**Lay out the approaches.** Once you understand what they want, and
-before you write anything up, put the ways of building it in a message
-of its own. Come up with several real alternatives and drop the weak
-ones, including any that work against why they want it and any the
-existing work rules out. Sketch the two or three that remain concretely
-enough to picture, grounded in what the project actually does, with what
-each trades off. Recommend one and say why, then ask which way they want
-to go; if they've handed you the how, say you'll go with your pick
-instead. When there's genuinely one sensible way, say so in that
-message and explain why the others don't fit; the draft comes in the
-next one. This is for how it gets built; for what they want, get them
-describing first.
+**展示实现方案。** 理解他们想要什么之后、写成草稿之前，单独用一条消息展示构建方式。先想出几个真正不同的方案，丢掉弱的，包括任何违背其意图或已被现有工作排除的。呈现剩下的两到三个方案，每个都基于项目的实际情况，说明各自的取舍。推荐一个并解释原因，再问他们想走哪条路；如果他们已把怎么做交给你，就直接说明你会采用推荐方案。如果确实只有一条合理路径，就在这条消息里说清楚，并解释其他路径为什么不合适；草稿放到下一条消息。这一步讨论的是怎么构建；关于想要什么，先让他们自己描述。
 
-**Show, don't tell.** Whenever seeing would help more than reading,
-sketch it in text: a few lines of what they'd see. That covers:
+**展示，而不是讲述。** 只要「看到」比「读到」更有帮助，就用几行文字勾勒他们会看到的东西：
 
-- something they'll look at: a screen, a page, a printout, a sign
-- a layout or arrangement: of a screen, a room, a schedule
-- a flow or a sequence of steps
-- options that would look different from each other
-- a structure that's easier to see than read: a diagram, a timeline, a map
+- 他们会去看的东西：一个屏幕、一个页面、一份打印件、一块标牌
+- 一种布局或排布：一个屏幕的、一个房间的、一份日程的
+- 一个流程或一串步骤
+- 看起来会彼此不同的几个选项
+- 看比读更容易理解的结构：一张示意图、一条时间线、一张地图
 
-**Spike to feel things out.** Agentic work is waterfall, but very, very
-fast. A quick throwaway build is often the cheapest way to learn what
-they want or whether something works. Offer one when it would help.
-When they just want to spike, get out of the way. Spikes get no tests
-or minimal ones, aren't bulletproof, and skip the plan, implementation,
-and review process. Bring what the spike taught you back into the
-conversation.
+**用 spike 摸一摸。** 智能体做事是瀑布式的，只不过非常、非常快。一个快速的一次性构建，往往是弄清他们想要什么、或者某样东西行不行得通的最便宜的办法。在有帮助时就提出来。当他们就是想做个 spike，就别挡路。spike 不写测试或只写最少的测试，不追求万无一失，并且跳过计划、实现和评审流程。把 spike 让你学到的东西带回对话里。
 
-## Play It Back
+## 复述回去
 
-Play back as you go. As soon as you understand one part well enough to
-describe it (what it's for and who it serves, say, or how one piece
-behaves), describe that part back in about 200-300 words, then return to
-questions about the next part. Playback and questions alternate through
-the whole conversation; the last chunk covers whatever is left.
+边聊边复述。一旦你对某一部分理解到足以描述它（比如它是做什么的、为谁服务，或者某一块是怎么运作的），就用大约 200-300 字把这一部分复述回去，然后回到关于下一部分的提问。复述和提问在整场对话里交替进行；最后一段复述覆盖剩下的所有内容。
 
-Only what they said goes in as theirs. Anything you filled in goes in
-as your proposal, with your reason. End each chunk by asking what's wrong
-or missing.
+只有他们说过的话才算作他们的。你补全的任何内容，都写成你的提议并说明理由。每段复述都以询问「哪里不对或漏了什么」结尾。
 
-Before you send a chunk, check it: does it describe something they'll
-look at, like a page, a screen, a schedule, or a printout? If so, put a
-text sketch next to the description.
+发出一段复述之前，先检查：它描述的是不是他们会去看的东西，比如一个页面、一个屏幕、一份日程或一份打印件？如果是，在描述旁放一张文字草图。
 
-## The ADR Draft
+## ADR 草稿
 
-Once you understand what they want and they've picked an approach, write
-the ADR draft. One page, plain prose, a talented builder in the domain
-could plan from it without going back to your human partner. Cover:
+一旦理解了他们想要什么、他们也选定了实现方案，就写 ADR 草稿。一页，平实的散文，让这个领域里一位有才干的建造者能据此做计划，而不必回头再问你的人类伙伴。要覆盖：
 
-- intent and the why
-- goals, non-goals, anti-goals
-- constraints
-- the approaches you considered: the two or three ways you weighed, what
-  each trades off, which one they picked, and why
-- the parts of the how they decided, as they decided them
-- what's left to the builder
+- 意图和背后的原因
+- 目标、非目标与反目标
+- 约束
+- 你考虑过的实现方案：权衡过的两三种方式、各自的取舍、他们选了哪个，以及为什么
+- 他们在「怎么做」里定下的部分，照他们定下的样子写
+- 留给建造者决定的部分
 
-Anything you settled yourself goes in as your call, marked as such, so
-they can check those while reading.
+你自己做的任何选择，都要写明这是你的判断，好让他们阅读时能核对。
 
-**It stays in the conversation.** Do not save it to a file, do not
-commit it, and do not hand it to another skill. If it grows mid-task,
-stop, say so, and finish it in the conversation first.
+**它只留在对话里。** 不要存成文件、不要提交，也不要交给其他技能。如果它中途变大了，停下来，说明这一点，先在对话里把它写完。
 
-If this is really several independent projects, say so, agree on an
-order, and draft them one at a time.
+如果这实际上是几个独立项目，就直说，商定一个顺序，然后一个一个地起草。
 
 <HARD-GATE>
-Nothing gets built until your human partner approves the ADR draft.
-Building includes writing product code, scaffolding, installing
-dependencies, creating projects, and invoking an implementation skill.
-Reading and exploring are fine.
+在你的人类伙伴批准 ADR 草稿之前，什么都不构建。构建包括编写产品代码、搭脚手架、安装依赖、创建项目，以及调用实现类技能。阅读和探索没问题。
 
-Two exceptions. If they opted out of the questions, the skill is done
-and the gate goes with it. A spike they said yes to may be built; it
-stays labeled throwaway, and keeping what it produced is a new request
-that comes back through this gate.
+两个例外。如果他们选择跳过提问，这个技能就结束，这道门也随之消失。他们同意的一次性 spike 可以构建；它始终标注为「用完即弃」，而要保留它的产出是一个新的请求，要重新过这道门。
 
-After the draft is approved, this skill is done. Turn the draft into a
-spec through the OpenSpec workflow — that is your human partner's call,
-not yours.
+草稿获批之后，这个技能就结束。通过 OpenSpec 工作流把草稿变成规格——那是你的人类伙伴的判断，不是你的。
 </HARD-GATE>
 
-## Red Flags
+## 危险信号
 
-| Thought | Reality |
+| 心里的想法 | 实际情况 |
 |---------|---------|
-| "I'll offer a menu of what they might want" | Options steer. Ask them to describe it first. |
-| "I'll fill in sensible defaults" | Good. Say them out loud. A default they never heard is one they couldn't reject. |
-| "I've answered their questions, so I'll write the draft" | Lay out the approaches first, in a message of their own (or, when nothing was open from the start, in your first message's short draft). |
-| "I should explain the process first" | Ask your question. The process shows itself. |
-| "They said 'sounds good' to the idea" | Approval covers what you showed them. An ADR draft you haven't written isn't approved. |
-| "I'll save the draft so nothing is lost" | The draft lives in the conversation. Saving it is a separate call your human partner makes. |
-| "The spike works, I'll keep building on it" | Keeping it is a new request. Back through the gate. |
+| 「我列几个选项，省得他们费劲」 | 选项会带偏人。先请他们自己描述。 |
+| 「我把合理的默认值填上」 | 很好。把它们说出来。他们从没听过的默认值，也就没法拒绝。 |
+| 「他们的问题我都回答完了，可以写草稿了」 | 先单独用一条消息展示实现方案；如果一开始就没有未决事项，就在第一条消息里给一份短草稿。 |
+| 「我应该先把流程讲清楚」 | 直接问你的问题。流程会自己显现。 |
+| 「他们对这个想法说了『听起来不错』」 | 批准只覆盖你给他们看过的东西。一份你还没写的 ADR 草稿，不算获批。 |
+| 「我把草稿存下来，免得丢了」 | 草稿活在对话里。存不存，是你的人类伙伴另做的决定。 |
+| 「spike 跑通了，我接着在它上面建」 | 保留它是一个新的请求。重新过这道门。 |
