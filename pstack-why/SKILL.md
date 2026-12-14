@@ -1,9 +1,9 @@
 ---
 name: pstack-why
-description: "Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Returns a cited read on decisions and tradeoffs. Use how for runtime behavior."
+description: "用于「X 为什么是这样」「我们为什么选了 Y」这类问题，以及设计理由、回归、事后复盘和有数据支撑的阈值。返回带引用的决策与取舍解读。运行时行为用 pstack-how。"
 disable-model-invocation: true
 ---
 
-# Why
+# 为什么
 
-Answer from the record, not the code: read the commits and PR discussions that introduced the target and each later change, and other sources if the trail is thin. Cite what the authors wrote, mark your own inferences as inferences, and say what the record does not answer.
+从记录里找答案，不要从代码里猜：读引入目标的那次提交、之后每次改动的提交与 PR 讨论；线索不足时再查其他来源。引用作者写下的原话，把自己的推断标为推断，并说明记录没有回答什么。
